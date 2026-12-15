@@ -7,7 +7,8 @@ Describe what you need in your own words, in any language: "my sink is leaking",
 ## What's included
 
 - **Locallista connector** (`https://www.locallista.com/mcp`): the tools that list Locallista's cities, categories and services, search reviewed businesses, search Locallista's own price guides, and, for signed-in members, share contact details or send a contact request.
-- **Skill `locallista-guide`**: tells the assistant when Locallista applies (a job someone needs done, or its price, in one of the six cities) and the order in which to use the tools.
+- **Skill `find-local-pros`**: tells the assistant when Locallista applies (a job someone needs done, or its price, in one of the six cities) and the order in which to use the search tools.
+- **Skill `contact-local-pro`**: getting a returned business's contact details, or asking it to get in touch, for signed-in members.
 
 The plugin contains no scripts, hooks or bundled code. It runs nothing on your computer.
 

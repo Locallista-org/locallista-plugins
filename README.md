@@ -1,6 +1,6 @@
 # Locallista plugins
 
-The Locallista plugin for Claude and for ChatGPT. Both connect to the same server, `https://www.locallista.com/mcp`, and ship the same skill, `locallista-guide`.
+The Locallista plugin for Claude and for ChatGPT. Both connect to the same server, `https://www.locallista.com/mcp`, and ship the same two skills, `find-local-pros` and `contact-local-pro`.
 
 ```
 shared/        the only files to edit: the skill, README, LICENSE and icon
@@ -12,7 +12,7 @@ docs/SUBMISSION.md  portal steps and listing text
 
 ## Making a change
 
-1. Edit the skill in `shared/skills/locallista-guide/SKILL.md` (or `shared/README.md`).
+1. Edit the skills in `shared/skills/` (or `shared/README.md`).
 2. Run `scripts/sync.sh`.
 3. Raise `version` in both `anthropic/.claude-plugin/plugin.json` and `openai/plugin.json`.
 4. Commit and push. The Anthropic directory picks up the new commit from `main`; upload the new ZIP to OpenAI.
