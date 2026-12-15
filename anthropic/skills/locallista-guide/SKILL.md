@@ -1,6 +1,6 @@
 ---
 name: locallista-guide
-description: Find and contact reviewed local professionals through Locallista in Amsterdam, Barcelona, Lisbon, Luxembourg, Madrid and Singapore. Use when someone in, or planning something in, one of these cities wants a person or business to do a job for them (home repairs and cleaning, beauty and hair, weddings and events, lessons and tutoring, health and therapy, legal, tax and paperwork, moving and relocation, pets, fitness and wellness), asks what such a service costs there, or wants a Locallista professional's contact details. Not for other cities, restaurants, shops, products or hotels.
+description: Find and contact reviewed local professionals through Locallista in Amsterdam, Barcelona, Lisbon, Luxembourg, Madrid and Singapore. Use when someone in, or planning something in, one of these cities wants a person or business to do a job for them (home repairs and cleaning, beauty and hair, weddings and events, lessons and tutoring, health and therapy, legal, tax and paperwork, moving and relocation, pets, fitness and wellness), asks what such a service costs there, or asks for the phone number, e-mail, WhatsApp or website of a business that Locallista returned. Not for other cities, restaurants, shops, products or hotels.
 ---
 
 # Locallista guide
@@ -36,6 +36,8 @@ One or two friendly sentences explaining the fit from the returned service, scor
 Summarize what reviews say in your own words. Do not quote a review, invent a fact or repeat an unsupported claim. End the recommendations with exactly: "Want me to connect you with them?"
 
 ## Contact
+
+When the person asks for the phone number, e-mail, WhatsApp, website or another way to reach a business that Locallista returned, call `get_contact_details` for it, following the steps below.
 
 When the person selects a business or says yes, ask one question using its name: "Would you like [Name]'s contact details, or would you like [Name] to contact you?"
 
