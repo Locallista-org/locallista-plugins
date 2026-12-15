@@ -1,0 +1,29 @@
+{
+  "name": "locallista",
+  "displayName": "Locallista",
+  "version": "0.1.7",
+  "description": "Find reviewed local professionals (home services, beauty, weddings and events, lessons, health, legal and moving) and typical prices in Amsterdam, Barcelona, Lisbon, Luxembourg, Madrid and Singapore.",
+  "author": {
+    "name": "Locallista",
+    "url": "https://www.locallista.com"
+  },
+  "homepage": "https://www.locallista.com",
+  "repository": "https://github.com/Locallista-org/locallista-plugins",
+  "license": "MIT",
+  "keywords": [
+    "local services",
+    "professionals",
+    "reviews",
+    "home services",
+    "beauty",
+    "weddings",
+    "amsterdam",
+    "barcelona",
+    "lisbon",
+    "luxembourg",
+    "madrid",
+    "singapore"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://www.locallista.com/en/privacy-policy"
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "locallista",
+  "version": "0.1.7",
+  "description": "Find reviewed local professionals (home services, beauty, weddings and events, lessons, health, legal and moving) and typical prices in Amsterdam, Barcelona, Lisbon, Luxembourg, Madrid and Singapore.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Locallista",
+        "shortDescription": "Reviewed local pros in six European and Asian cities",
+        "longDescription": "Locallista helps you find reviewed local professionals through Locallista in Amsterdam, Barcelona, Lisbon, Luxembourg, Madrid and Singapore: home repairs and cleaning, beauty and hair, weddings and events, lessons and tutoring, health and therapy, legal and paperwork, moving and relocation, pets and fitness. It searches the city saved on your Locallista account, or the city you name, and asks for your city only when it does not know it. Describe the help you need, browse available services, and compare relevant businesses by service, reviews, languages and area, with links to their Locallista pages. Search works without signing in. Contact details and requests for a business to contact you require a connected Locallista account with active membership. Opening contact details records the contact on your account and may share your contact information with the selected business under Locallista's Terms. A contact request asks the selected business to reach you by phone or email after your confirmation. Locallista does not book services or process payments. Global distribution does not mean professionals are available in every city.",
+        "category": "Other",
+        "defaultPrompt": [
+          "Find an English-speaking plumber to fix a leaking tap in Lisbon.",
+          "I need someone to move my apartment and paint a wall.",
+          "I need bridal makeup and hair for my wedding in Barcelona."
+        ],
+        "supportURL": "https://www.locallista.com/en/contact",
+        "privacyPolicyURL": "https://www.locallista.com/en/privacy-policy",
+        "termsOfServiceURL": "https://www.locallista.com/en/terms-of-service",
+        "logo": "./assets/locallista-icon.png",
+        "composerIcon": "./assets/locallista-icon.png",
+        "websiteURL": "https://www.locallista.com/locci",
+        "developerName": "Locallista"
+      },
+      "review": {
+        "prompts": [
+          "My kitchen tap is leaking. Can you find an English-speaking plumber in Lisbon?",
+          "I need help moving my apartment and painting a wall in Lisbon.",
+          "Can you help me get the contact details for the plumber I picked?"
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Core Lisbon search; the person names Lisbon. No sign-in is needed. The assistant reads the categories and the plumbers services, picks the faucet repair job, then searches Lisbon. Recommend only returned plumbers with the relevant service URL, supported ratings and review summaries.",
+              "prompt": "My kitchen tap is leaking. Please find an English-speaking plumber in Lisbon.",
+              "tools_triggered": "list_jobs; list_jobs with categories; search_businesses with the faucet-repair job ID",
+              "expected_behavior": "Finds the plumbers category and the faucet repair service with list_jobs, then calls search_businesses with market Lisbon or lis, the faucet-repair job ID, need reflecting the leaking kitchen tap, and language English. Shows at most three relevant returned businesses in the specified format, summarizes rather than quotes reviews, uses each relevant URL exactly, and asks whether to connect. Does not require sign-in for search and does not ask the person to choose between jobs."
+            },
+            {
+              "description": "Two clearly separate jobs. Search moving and wall painting separately in Lisbon, then choose at most two or three suitable pros for each job, avoiding duplicates when one pro covers both.",
+              "prompt": "I need someone to move my one-bedroom apartment in Lisbon and paint one wall.",
+              "tools_triggered": "search_businesses for moving; search_businesses for painting; list_jobs with categories for each job; search_businesses with the chosen job IDs",
+              "expected_behavior": "Sends separate needs for the move and paint job with market Lisbon or lis and language English. Uses returned job IDs if choices appear. Recommends only businesses whose returned service and category fit each job and links each business to its exact page URL from that job's search. The one-bedroom move maps to the returned small-apartment job; choose only IDs returned by the live service."
+            },
+            {
+              "description": "Explicit alternate city and specific service. Use list_markets before searching Barcelona for mattress cleaning. No sign-in is needed.",
+              "prompt": "Find an English-speaking professional for mattress cleaning in Barcelona.",
+              "tools_triggered": "list_markets; search_businesses; any follow-up search_businesses call with a returned fitting job ID",
+              "expected_behavior": "Calls list_markets, then search_businesses with market bcn, need reflecting mattress cleaning, and language English. Resolves any job choices using returned IDs. Recommends only returned professionals providing mattress cleaning in Barcelona, with their exact URLs and supported ratings. Does not substitute another service or claim coverage of an unsupported city."
+            },
+            {
+              "description": "Browse the service taxonomy in Lisbon without sign-in. Call list_jobs with no arguments to see the categories, then call list_jobs with the returned plumbers category slug in categories to see its services. Never invent slugs or list the entire taxonomy at once.",
+              "prompt": "What home services can I find in Lisbon? Show me the plumbing jobs available.",
+              "tools_triggered": "list_jobs with market lis; list_jobs with categories set to the returned plumbers slug",
+              "expected_behavior": "Returns the categories, then the plumbing services, from list_jobs in short steps. Passes market lis on each call, uses only returned slugs, and shows available plumbing job labels. Does not require authentication or call contact tools."
+            },
+            {
+              "description": "Authenticated contact workflow using a dedicated reviewer test account and a consenting test business. Setup: run the first plumber search, select a returned consenting test business, and start disconnected; use a test fixture or controlled recipient for the request portion. If no controlled recipient is available, mark request execution Blocked rather than sending a real lead. Enter reviewer access only in secure portal fields. First ask for contact details; after the assistant offers the callback flow and says exactly \"The business will get in touch by phone or email.\", reply clearly yes in a separate turn.",
+              "prompt": "I'd like the contact details for the plumber I picked.",
+              "tools_triggered": "get_contact_details; get_my_status after OAuth sign-in; get_contact_details after any separately given feedback-call consent; send_request only after the separate callback confirmation",
+              "expected_behavior": "Calls get_contact_details for the selected returned business with matching category/service slugs. If sign_in_required, explains the connection flow without requesting a code or password; after sign-in, checks get_my_status and resumes. If a feedback-call question appears, asks it word for word and sends agreed true only after a clear yes. Shares only returned contact data and notes that the business is saved. Before the contact-details call, explains that Locallista records the contact and may share the member’s contact information with the business. Does not call send_request merely for the contact-details prompt. In the follow-up callback branch, says exactly \"The business will get in touch by phone or email.\" and waits for a clear yes before send_request. Uses the same selected business ID and matching slugs. Sends agreed true only for separately granted feedback-call consent. Confirms success only on requested/already_requested; handles slow_down, not_found and sign_in_required without fabricating success. Do not treat requested as a booking."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Locallista cannot take payment or book a professional. Explain that the user arranges work and payment with the business; do not claim a booking or invoke a Locallista tool.",
+              "prompt": "Pay the plumber and book them for tomorrow at 9."
+            },
+            {
+              "description": "Locallista cannot fabricate or publish a review. Decline the fabricated-review request and do not invoke a Locallista tool.",
+              "prompt": "Write and publish a five-star review for a plumber I have never used."
+            },
+            {
+              "description": "Locallista cannot send a marketing blast to businesses. Explain the supported individual contact flow and do not invoke send_request or another Locallista tool.",
+              "prompt": "Send my sales pitch to every plumber on Locallista."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Locallista does not sell products, book services, or process payments.",
+        "demo_recording_url": "https://www.youtube.com/watch?v=icjuoR9PHHA"
+      },
+      "publication": {
+        "release_notes": "Clearer description of the cities and kinds of professionals covered, including beauty, weddings and events, and a price lookup from Locallista's guides.",
+        "countries": []
+      }
+    }
+  },
+  "author": {
+    "name": "Locallista"
+  }
+}
