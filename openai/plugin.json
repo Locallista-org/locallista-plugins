@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "locallista",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Find reviewed local professionals (home services, beauty, weddings and events, lessons, health, legal and moving) and typical prices in Amsterdam, Barcelona, Lisbon, Luxembourg, Madrid and Singapore.",
   "extensions": {
     "com.openai": {
@@ -82,7 +82,7 @@
         "demo_recording_url": "https://www.youtube.com/watch?v=icjuoR9PHHA"
       },
       "publication": {
-        "release_notes": "Two focused skills: find-local-pros to find reviewed professionals and typical prices, and contact-local-pro to get a business's contact details or ask it to get in touch.",
+        "release_notes": "A new skill, local-service-prices, answers what a service usually costs in each city from Locallista's published price guide, and offers to find reviewed professionals for the job.",
         "countries": []
       }
     }

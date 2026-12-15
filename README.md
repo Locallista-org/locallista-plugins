@@ -1,6 +1,6 @@
 # Locallista plugins
 
-The Locallista plugin for Claude and for ChatGPT. Both connect to the same server, `https://www.locallista.com/mcp`, and ship the same two skills, `find-local-pros` and `contact-local-pro`.
+The Locallista plugin for Claude and for ChatGPT. Both connect to the same server, `https://www.locallista.com/mcp`, and ship the same three skills, `local-service-prices`, `find-local-pros` and `contact-local-pro`.
 
 ```
 shared/        the only files to edit: the skill, README, LICENSE and icon
