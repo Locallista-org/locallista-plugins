@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "locallista",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "Find reviewed local professionals (home services, beauty, weddings and events, lessons, health, legal and moving) and typical prices in Amsterdam, Barcelona, Lisbon, Luxembourg, Madrid and Singapore.",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Locallista",
-        "shortDescription": "Reviewed local pros in six European and Asian cities",
+        "shortDescription": "Find trusted local pros",
         "longDescription": "Locallista helps you find reviewed local professionals through Locallista in Amsterdam, Barcelona, Lisbon, Luxembourg, Madrid and Singapore: home repairs and cleaning, beauty and hair, weddings and events, lessons and tutoring, health and therapy, legal and paperwork, moving and relocation, pets and fitness. It searches the city saved on your Locallista account, or the city you name, and asks for your city only when it does not know it. Describe the help you need, browse available services, and compare relevant businesses by service, reviews, languages and area, with links to their Locallista pages. Search works without signing in. Contact details and requests for a business to contact you require a connected Locallista account with active membership. Opening contact details records the contact on your account and may share your contact information with the selected business under Locallista's Terms. A contact request asks the selected business to reach you by phone or email after your confirmation. Locallista does not book services or process payments. Global distribution does not mean professionals are available in every city.",
         "category": "Other",
         "defaultPrompt": [
